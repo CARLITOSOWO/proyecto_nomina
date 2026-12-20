@@ -12,8 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('catalogo_giro_empresa', function (Blueprint $table) {
-            $table->id();
+        //* AL CREAR MIGRACIONES POR DEFAULT TENEMOS EL CAMPO id PERO PODEMOS PERSONALIZAR EL NOMBRE USAMOS EL METODO unique() para indicar que sera unico     
+            $table->id('id_giro_sector')->unique();
+            $table->text('descripcion')->nullable;
+            $table->boolean('activo')->default(true);
+
             $table->timestamps();
+
         });
     }
 
