@@ -6,21 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+     //* FUNCION PARA CORRER UNA MIGRACION 
     public function up(): void
     {
         Schema::create('catalogo_competidor_actual', function (Blueprint $table) {
-           $table->id('id_competidor_actual')->unique();
+           $table->id('id_competidor_actual');
             $table->text('descripcion')->nullable;
             $table->boolean('activo')->default(true);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+     //! FUNCION PARA REVERTIR UNA MIGRACION 
     public function down(): void
     {
         Schema::dropIfExists('catalogo_competidor_actual');

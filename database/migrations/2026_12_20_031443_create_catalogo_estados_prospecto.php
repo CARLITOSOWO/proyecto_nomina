@@ -6,20 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+     //* FUNCION PARA CORRER UNA MIGRACION 
     public function up(): void
     {
-        Schema::create('catalogo_estados_prospecto', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::create('catalogo_estado_prospecto', function (Blueprint $table) {
+            $table->id('id_estado_prospecto');
+            $table->text('descripcion')->nullable();
+            $table->text('prospecto_o_cliente')->nullable();
+            $table->boolean('documentos')->default(false);
+            $table->boolean('activo')->default(true);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    //! FUNCION PARA REVERTIR UNA MIGRACION 
     public function down(): void
     {
         Schema::dropIfExists('catalogo_estados_prospecto');
